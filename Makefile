@@ -25,13 +25,13 @@ shell:  ## Start an IPython shell with the package loaded
 # ── Build & Publish ─────────────────────────────────────────
 
 build: clean-dist  ## Build sdist and wheel
-	uv run python -m build
+	uv build
 
 publish: build  ## Publish to PyPI
-	uv run twine upload dist/*
+	uv publish
 
 publish-test: build  ## Publish to TestPyPI
-	uv run twine upload --repository testpypi dist/*
+	uv publish --index testpypi
 
 # ── Cleanup ─────────────────────────────────────────────────
 
