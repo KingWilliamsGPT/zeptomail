@@ -1,4 +1,8 @@
-.PHONY: dev test lint format build publish publish-test clean clean-dist shell help
+.PHONY: dev test lint format build publish publish-test clean clean-dist shell help bump-version
+
+# Load env vars from .env if present (e.g., PYPI token).
+-include .env
+export
 
 # ── Development ─────────────────────────────────────────────
 
@@ -25,18 +29,24 @@ shell:  ## Start an IPython shell with the package loaded
 # ── Build & Publish ─────────────────────────────────────────
 
 build: clean-dist  ## Build sdist and wheel
-	uv build
+	uv run python -m build
 
-publish: build  ## Publish to PyPI
-	uv publish
+publish: clean-dist bump-version  ## Publish to PyPI
+# 	uv publish
+	uv run python -m build
+	uv run twine upload dist/* -u __token__ -p "$$password"
 
 publish-test: build  ## Publish to TestPyPI
 	uv publish --index testpypi
+
+bump-version:  ## Bump package version (asks patch/minor/major)
+	uv run python scripts/bump_version.py --mode ask --default patch
 
 # ── Cleanup ─────────────────────────────────────────────────
 
 clean-dist:  ## Remove build artifacts
 	rm -rf dist/ build/ src/*.egg-info
+# 	uv run rm -rf dist build
 
 clean: clean-dist  ## Remove all generated files
 	rm -rf .venv/
