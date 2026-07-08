@@ -37,11 +37,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/zeptomail"
-Documentation = "https://github.com/yourusername/zeptomail#readme"
-Repository = "https://github.com/yourusername/zeptomail"
-Issues = "https://github.com/yourusername/zeptomail/issues"
-Changelog = "https://github.com/yourusername/zeptomail/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/samuraicoderr/zeptomail"
+Documentation = "https://github.com/samuraicoderr/zeptomail#readme"
+Repository = "https://github.com/samuraicoderr/zeptomail"
+Issues = "https://github.com/samuraicoderr/zeptomail/issues"
+Changelog = "https://github.com/samuraicoderr/zeptomail/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
